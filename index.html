@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pra Maya 💗</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #0f0f0f, #1a1a1a);
+      color: white;
+      font-family: Arial, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .box {
+      max-width: 600px;
+      padding: 20px;
+      cursor: pointer;
+    }
+
+    .texto {
+      font-size: 22px;
+      line-height: 1.6;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .texto.show {
+      opacity: 1;
+    }
+
+    .hint {
+      margin-top: 20px;
+      font-size: 13px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="box" onclick="proximo()">
+    <div id="texto" class="texto show">
+      Maya…
+    </div>
+
+    <div class="hint">(toca na tela)</div>
+  </div>
+
+  <script>
+    const mensagens = [
+      "Maya…",
+      "Eu pensei muito em como falar isso…",
+      "Mas acho que não tem jeito perfeito de começar.",
+      "Então vou só ser direto.",
+      "Eu amo você.",
+      "Amo passar o tempo com você…",
+      "Mesmo quando é simples, parece diferente.",
+      "Amo o seu jeito…",
+      "A forma como você fala, pensa, existe.",
+      "E aos poucos… você foi se tornando tudo.",
+      "Você me acalma…",
+      "Mas também bagunça tudo aqui dentro.",
+      "E, de algum jeito… você me completa.",
+      "Não de um jeito dependente…",
+      "Mas de um jeito que faz tudo fazer mais sentido.",
+      "E o mais estranho é que…",
+      "a gente se parece muito.",
+      "No jeito de sentir, de pensar…",
+      "como se em algum ponto, a gente se encontrasse.",
+      "E eu gosto disso.",
+      "Gosto de você… de verdade.",
+      "Mais do que consigo explicar direito.",
+      "Só sei que é real.",
+      "E que é você.",
+      "💗"
+    ];
+
+    let i = 0;
+
+    function proximo() {
+      i++;
+      if (i < mensagens.length) {
+        const el = document.getElementById("texto");
+        el.classList.remove("show");
+
+        setTimeout(() => {
+          el.innerText = mensagens[i];
+          el.classList.add("show");
+        }, 200);
+      }
+    }
+  </script>
+
+</body>
+</html>
